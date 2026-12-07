@@ -5,13 +5,13 @@
 class Myssh < Formula
   desc "Dual-path SSH client shim and TLS+WebSocket tunnel"
   homepage "https://github.com/pazhanir/myssh"
-  version "0.1.0"
+  version "0.1.1"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/pazhanir/myssh/releases/download/v0.1.0/myssh_0.1.0_darwin_amd64.tar.gz"
-      sha256 "aefe0db3783da4c1f1ddc9ba1b9d16601e3dd61bd22162d919d4ed9f9d58aa52"
+      url "https://github.com/pazhanir/myssh/releases/download/v0.1.1/myssh_0.1.1_darwin_amd64.tar.gz"
+      sha256 "81d0ade9afd5d4b083512b3be6687d2c5ef5df9ddfe9bab369a9495cbf8088c2"
 
       define_method(:install) do
         bin.install "myssh"
@@ -21,8 +21,8 @@ class Myssh < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/pazhanir/myssh/releases/download/v0.1.0/myssh_0.1.0_darwin_arm64.tar.gz"
-      sha256 "744eacce21bad215130dbafcede21d772c228d29e303a07d75304175bcd5ce90"
+      url "https://github.com/pazhanir/myssh/releases/download/v0.1.1/myssh_0.1.1_darwin_arm64.tar.gz"
+      sha256 "db2df8964b758370faa6867052b5f78a8c53d5a19ea4367d94af2322a4fc0735"
 
       define_method(:install) do
         bin.install "myssh"
@@ -35,8 +35,8 @@ class Myssh < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/pazhanir/myssh/releases/download/v0.1.0/myssh_0.1.0_linux_amd64.tar.gz"
-      sha256 "2f83083c8cb13d96de34c37b2479a6e343b9aa693418db5bb69cb94b1071277c"
+      url "https://github.com/pazhanir/myssh/releases/download/v0.1.1/myssh_0.1.1_linux_amd64.tar.gz"
+      sha256 "205b225fae59286a5e1cc69e56e5639d7eec3c429baeb0a32b4fa23a663e26cd"
       define_method(:install) do
         bin.install "myssh"
         (libexec/"bin").install_symlink bin/"myssh" => "ssh"
@@ -45,8 +45,8 @@ class Myssh < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/pazhanir/myssh/releases/download/v0.1.0/myssh_0.1.0_linux_arm64.tar.gz"
-      sha256 "dc495c90310c76a1da8ae6e1ecc469b630e6ca905e63e8cd58b519829672cf27"
+      url "https://github.com/pazhanir/myssh/releases/download/v0.1.1/myssh_0.1.1_linux_arm64.tar.gz"
+      sha256 "2a424869c10363c7275d8122c508cf005f7d03e94af6ce3acd840b37c9d619d0"
       define_method(:install) do
         bin.install "myssh"
         (libexec/"bin").install_symlink bin/"myssh" => "ssh"
@@ -58,13 +58,13 @@ class Myssh < Formula
 
   def caveats
     <<~EOS
-      To route ssh, scp, sftp, sshpass, and git through myssh automatically,
-      add the shim directory ahead of /usr/bin in your PATH (~/.zshrc):
+      Run `myssh init <vm-ip>` (which automatically adds the ssh/scp/sftp shim
+      directory to your shell profile) or run `myssh enable` anytime, then reload:
 
+        source ~/.zshrc
+
+      Or add manually:
         export PATH="#{opt_libexec}/bin:$PATH"
-
-      Then enroll once against your VM:
-        myssh init <vm-ip>
     EOS
   end
 
